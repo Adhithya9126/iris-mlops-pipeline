@@ -1,0 +1,19 @@
+data:
+  raw_path: data/iris.csv
+  test_size: 0.2
+  random_state: 42
+
+model:
+  n_estimators: 100
+  max_depth: null
+  min_samples_split: 2
+  random_state: 42
+  output_path: models/model.pkl
+
+evaluation:
+  metrics_path: reports/metrics.json
+  confusion_matrix_path: reports/confusion_matrix.csv
+
+mlflow:
+  experiment_name: Iris Classification
+  tracking_uri: sqlite:///mlflow.db
