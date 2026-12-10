@@ -1,0 +1,95 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.create_dataset
+    deps:
+    - path: src/config.py
+      hash: md5
+      md5: 0a4e71820c076f61f26a58f1f487cafc
+      size: 628
+    - path: src/create_dataset.py
+      hash: md5
+      md5: 2b3d1cf3c0805b2f15bbd5e645e18ca6
+      size: 885
+    params:
+      params.yaml:
+        data.raw_path: data/iris.csv
+    outs:
+    - path: data/iris.csv
+      hash: md5
+      md5: 21d441a28bce4417276097df955afc50
+      size: 2928
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/iris.csv
+      hash: md5
+      md5: 21d441a28bce4417276097df955afc50
+      size: 2928
+    - path: src/config.py
+      hash: md5
+      md5: 0a4e71820c076f61f26a58f1f487cafc
+      size: 628
+    - path: src/data.py
+      hash: md5
+      md5: af733501c5e87fe280cf59eb01a8a1fb
+      size: 1753
+    - path: src/train.py
+      hash: md5
+      md5: 9ab7b37f319a5e88ab8595428c57430d
+      size: 3180
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.raw_path: data/iris.csv
+        data.test_size: 0.2
+        model.max_depth:
+        model.min_samples_split: 2
+        model.n_estimators: 100
+        model.output_path: models/model.pkl
+        model.random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 91fdac6dc54eba0e30b93ae709d9c9f9
+      size: 168049
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/iris.csv
+      hash: md5
+      md5: 21d441a28bce4417276097df955afc50
+      size: 2928
+    - path: models/model.pkl
+      hash: md5
+      md5: 91fdac6dc54eba0e30b93ae709d9c9f9
+      size: 168049
+    - path: src/config.py
+      hash: md5
+      md5: 0a4e71820c076f61f26a58f1f487cafc
+      size: 628
+    - path: src/data.py
+      hash: md5
+      md5: af733501c5e87fe280cf59eb01a8a1fb
+      size: 1753
+    - path: src/evaluate.py
+      hash: md5
+      md5: 4c0175065506e02d30fd541da89cd7d9
+      size: 2905
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.raw_path: data/iris.csv
+        data.test_size: 0.2
+        evaluation.confusion_matrix_path: reports/confusion_matrix.csv
+        evaluation.metrics_path: reports/metrics.json
+        model.output_path: models/model.pkl
+    outs:
+    - path: reports/confusion_matrix.csv
+      hash: md5
+      md5: f89f854ac4f53e76e9e8974384a60fad
+      size: 220
+    - path: reports/metrics.json
+      hash: md5
+      md5: 94aca0ac9c97a0f75c512eba69fef571
+      size: 516

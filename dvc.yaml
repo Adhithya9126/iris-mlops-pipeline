@@ -1,0 +1,56 @@
+stages:
+  prepare:
+    cmd: python -m src.create_dataset
+    deps:
+      - src/create_dataset.py
+      - src/config.py
+    params:
+      - data.raw_path
+    outs:
+      - data/iris.csv
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/data.py
+      - src/config.py
+      - data/iris.csv
+    params:
+      - data.raw_path
+      - data.test_size
+      - data.random_state
+      - model.n_estimators
+      - model.max_depth
+      - model.min_samples_split
+      - model.random_state
+      - model.output_path
+    outs:
+      - models/model.pkl
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/data.py
+      - src/config.py
+      - data/iris.csv
+      - models/model.pkl
+    params:
+      - data.raw_path
+      - data.test_size
+      - data.random_state
+      - model.output_path
+      - evaluation.metrics_path
+      - evaluation.confusion_matrix_path
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/confusion_matrix.csv:
+          template: confusion
+          x: predicted
+          y: actual
+          y_label: Actual Species
+          x_label: Predicted Species
+          cache: false
